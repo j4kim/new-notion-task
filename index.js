@@ -7,4 +7,8 @@ const notion = new Client({
   auth: process.env.NOTION_TOKEN,
 });
 
-console.log(notion);
+const response = await notion.dataSources.retrieve({
+  data_source_id: process.env.DATA_SOURCE_ID,
+});
+
+console.log(JSON.stringify(response, null, 4));

@@ -8,3 +8,5 @@ Simple PWA to create tasks in a Notion database
     cp .env.example .env
 
 Paste notion api token in .env
+
+Fill `NOTION_TOKEN` and `DATA_SOURCE_ID` in `.env`.
