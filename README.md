@@ -10,3 +10,7 @@ Simple PWA to create tasks in a Notion database
 Paste notion api token in .env
 
 Fill `NOTION_TOKEN` and `DATA_SOURCE_ID` in `.env`.
+
+## Dev
+
+    node --watch index.js
