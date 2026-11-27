@@ -23,8 +23,13 @@
         x-model="secret"
         required
       />
-      <input class="input w-full" x-model="text" required />
-      <button class="btn btn-primary">Créer</button>
+      <input
+        class="input w-full"
+        x-model="text"
+        required
+        x-bind:disabled="sending"
+      />
+      <button class="btn btn-primary" x-bind:disabled="sending">Créer</button>
       <div x-show="error" role="alert" class="alert alert-error alert-soft">
         <span x-text="error"></span>
       </div>
@@ -48,12 +53,17 @@
       Alpine.data("form", () => ({
         text: "",
         secret: localStorage.secret,
+
         requiresSecret: !localStorage.secret,
+
+        sending: false,
+
         error: null,
-        task: {},
+        task: null,
 
         async submit() {
           this.task = this.error = null;
+          this.sending = true;
 
           let response;
 
@@ -69,6 +79,8 @@
             this.error = e.message;
             console.error(e);
             return;
+          } finally {
+            this.sending = false;
           }
 
           let json;
