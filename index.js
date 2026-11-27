@@ -8,14 +8,14 @@ const notion = new Client({
   auth: process.env.NOTION_TOKEN,
 });
 
-async function createTask(text) {
+async function createTask(task_name) {
   return await notion.pages.create({
     parent: {
       data_source_id: process.env.DATA_SOURCE_ID,
     },
     properties: {
       "Task name": {
-        title: [{ text: { content: text } }],
+        title: [{ text: { content: task_name } }],
       },
     },
   });
@@ -31,8 +31,8 @@ app.post("/api/task", async (req, res) => {
   if (secret !== process.env.SECRET) {
     res.status(401).json({ error: "Mauvais secret" }).end();
   }
-  const text = req.header("x-text");
-  const task = await createTask(text);
+  const task_name = req.header("x-task_name");
+  const task = await createTask(task_name);
   res.json({ task });
 });
 

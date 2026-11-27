@@ -34,8 +34,8 @@
       />
       <input
         class="input w-full"
-        x-model="text"
-        name="text"
+        x-model="task_name"
+        name="task_name"
         placeholder="Titre"
         required
         x-bind:disabled="sending"
@@ -66,7 +66,7 @@
   <script>
     document.addEventListener("alpine:init", () => {
       Alpine.data("form", () => ({
-        text: "",
+        task_name: "",
         secret: localStorage.secret,
 
         requiresSecret: !localStorage.secret,
@@ -87,7 +87,7 @@
               method: "post",
               headers: {
                 "x-secret": this.secret,
-                "x-text": this.text,
+                "x-task_name": this.task_name,
               },
             });
           } catch (e) {
@@ -119,11 +119,11 @@
 
           this.requiresSecret = false;
           localStorage.secret = this.secret;
-          this.text = "";
+          this.task_name = "";
 
           this.task = json.task;
 
-          this.$el.querySelector('input[name="text"]').focus();
+          this.$el.querySelector('input[name="task_name"]').focus();
         },
       }));
     });
