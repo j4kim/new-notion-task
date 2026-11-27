@@ -21,7 +21,7 @@
   <body>
     <form
       x-data="form"
-      class="flex flex-col gap-2 p-2"
+      class="flex flex-col gap-4 p-4 mt-4"
       x-on:submit.prevent="submit"
     >
       <input
@@ -29,13 +29,17 @@
         class="input w-full"
         placeholder="secret"
         x-model="secret"
+        name="secret"
         required
       />
       <input
         class="input w-full"
         x-model="text"
+        name="text"
+        placeholder="Titre"
         required
         x-bind:disabled="sending"
+        autofocus
       />
       <button class="btn btn-primary" x-bind:disabled="sending">Créer</button>
       <div x-show="error" role="alert" class="alert alert-error alert-soft">
@@ -118,6 +122,8 @@
           this.text = "";
 
           this.task = json.task;
+
+          this.$el.querySelector('input[name="text"]').focus();
         },
       }));
     });
