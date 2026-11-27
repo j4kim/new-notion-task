@@ -1,5 +1,5 @@
-const { Client } = require("@notionhq/client");
-const { loadEnvFile } = require("node:process");
+import { Client } from "@notionhq/client";
+import { loadEnvFile } from "node:process";
 
 loadEnvFile("./.env");
 
