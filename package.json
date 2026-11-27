@@ -1,0 +1,17 @@
+{
+  "name": "new-notion-task",
+  "version": "0.1.0",
+  "description": "Create tasks in a Notion database",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/j4kim/new-notion-task.git"
+  },
+  "bugs": {
+    "url": "https://github.com/j4kim/new-notion-task/issues"
+  },
+  "homepage": "https://github.com/j4kim/new-notion-task#readme",
+  "dependencies": {
+    "@notionhq/client": "^5.32.0"
+  }
+}
