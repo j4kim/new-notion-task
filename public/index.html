@@ -21,7 +21,7 @@
   <body>
     <form
       x-data="form"
-      class="flex flex-col gap-4 p-4 mt-4"
+      class="flex flex-col gap-4 p-4 justify-center min-h-svh max-w-md mx-auto"
       x-on:submit.prevent="submit"
     >
       <input
@@ -49,24 +49,26 @@
         x-bind:disabled="sending"
       ></textarea>
       <button class="btn btn-primary" x-bind:disabled="sending">Créer</button>
-      <div x-show="error" role="alert" class="alert alert-error alert-soft">
-        <span x-text="error"></span>
-      </div>
-      <template x-if="task">
-        <div role="alert" class="alert alert-success alert-soft">
-          <span
-            >Tâche
-            <span x-text="task.properties.ID.unique_id.number"></span>
-            créée</span
-          >
-          <a
-            class="btn btn-sm btn-outline btn-success"
-            x-bind:href="task.url"
-            target="_blank"
-            >Voir</a
-          >
+      <div class="min-h-24">
+        <div x-show="error" role="alert" class="alert alert-error alert-soft">
+          <span x-text="error"></span>
         </div>
-      </template>
+        <template x-if="task">
+          <div role="alert" class="alert alert-success alert-soft">
+            <span
+              >Tâche
+              <span x-text="task.properties.ID.unique_id.number"></span>
+              créée</span
+            >
+            <a
+              class="btn btn-sm btn-outline btn-success"
+              x-bind:href="task.url"
+              target="_blank"
+              >Voir</a
+            >
+          </div>
+        </template>
+      </div>
     </form>
   </body>
 
