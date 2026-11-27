@@ -25,6 +25,9 @@
       />
       <input class="input w-full" x-model="text" required />
       <button class="btn btn-primary">Créer</button>
+      <div x-show="error" role="alert" class="alert alert-error alert-soft">
+        <span x-text="error"></span>
+      </div>
     </form>
   </body>
 
@@ -34,18 +37,43 @@
         text: "",
         secret: localStorage.secret,
         requiresSecret: !localStorage.secret,
+        error: null,
 
         async submit() {
-          const response = await fetch("/api/task", {
-            method: "post",
-            headers: {
-              "x-secret": this.secret,
-              "x-text": this.text,
-            },
-          });
+          this.error = null;
 
-          const json = await response.json();
-          console.log(json);
+          try {
+            const response = await fetch("/api/task", {
+              method: "post",
+              headers: {
+                "x-secret": this.secret,
+                "x-text": this.text,
+              },
+            });
+          } catch (e) {
+            this.error = e.message;
+            return;
+          }
+
+          try {
+            const json = await response.json();
+          } catch (e) {
+            this.error = "Réponse non json";
+            return;
+          }
+
+          if (!response.ok) {
+            this.error = json.error || response.status;
+            if (response.status === 401) {
+              localStorage.removeItem("secret");
+              this.requiresSecret = true;
+            }
+            return;
+          }
+
+          this.requiresSecret = false;
+          localStorage.secret = this.secret;
+          this.text = "";
         },
       }));
     });

@@ -28,8 +28,11 @@ const port = process.env.PORT || 3000;
 
 app.post("/api/task", (req, res) => {
   const secret = req.header("x-secret");
+  if (secret !== process.env.SECRET) {
+    res.status(401).json({ error: "Mauvais secret" }).end();
+  }
   const text = req.header("x-text");
-  res.send({ message: "ok", secret, text });
+  res.json({ message: "ok", secret, text });
 });
 
 app.listen(port, () => {
