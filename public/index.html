@@ -4,12 +4,34 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="./output.css" rel="stylesheet" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
     <title>New Notion Task</title>
   </head>
-  <body>
+  <body x-data="task">
     <form method="post" class="flex flex-col gap-2 p-2">
+      <input
+        x-show="!secret"
+        class="input w-full"
+        name="secret"
+        placeholder="secret"
+      />
       <input class="input w-full" name="text" required />
       <button class="btn btn-primary">Créer</button>
     </form>
   </body>
+
+  <script>
+    document.addEventListener("alpine:init", () => {
+      Alpine.data("task", () => ({
+        secret: localStorage.secret,
+
+        init() {
+          console.log("alpine init", this.secret);
+        },
+      }));
+    });
+  </script>
 </html>
