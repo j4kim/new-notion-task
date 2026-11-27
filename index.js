@@ -1,5 +1,6 @@
 import { Client } from "@notionhq/client";
 import { loadEnvFile } from "node:process";
+import express from "express";
 
 loadEnvFile("./.env");
 
@@ -19,3 +20,12 @@ async function createTask(text) {
     },
   });
 }
+
+const app = express();
+app.use(express.static("public"));
+
+const port = process.env.PORT || 3000;
+
+app.listen(port, () => {
+  console.log(`Example app listening on port ${port}`);
+});
