@@ -28,6 +28,18 @@
       <div x-show="error" role="alert" class="alert alert-error alert-soft">
         <span x-text="error"></span>
       </div>
+      <div x-show="task" role="alert" class="alert alert-success alert-soft">
+        <span
+          >Tâche
+          <span x-text="task.properties.ID.unique_id.number"></span> créée</span
+        >
+        <a
+          class="btn btn-sm btn-outline btn-success"
+          x-bind:href="task.url"
+          target="_blank"
+          >Voir</a
+        >
+      </div>
     </form>
   </body>
 
@@ -38,12 +50,15 @@
         secret: localStorage.secret,
         requiresSecret: !localStorage.secret,
         error: null,
+        task: {},
 
         async submit() {
-          this.error = null;
+          this.task = this.error = null;
+
+          let response;
 
           try {
-            const response = await fetch("/api/task", {
+            response = await fetch("/api/task", {
               method: "post",
               headers: {
                 "x-secret": this.secret,
@@ -52,13 +67,17 @@
             });
           } catch (e) {
             this.error = e.message;
+            console.error(e);
             return;
           }
 
+          let json;
+
           try {
-            const json = await response.json();
+            json = await response.json();
           } catch (e) {
             this.error = "Réponse non json";
+            console.error(e);
             return;
           }
 
@@ -74,6 +93,8 @@
           this.requiresSecret = false;
           localStorage.secret = this.secret;
           this.text = "";
+
+          this.task = json.task;
         },
       }));
     });
