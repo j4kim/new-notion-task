@@ -15,6 +15,7 @@
   "dependencies": {
     "@notionhq/client": "^5.32.0",
     "@tailwindcss/cli": "^4.3.5",
+    "daisyui": "^5.8.3",
     "express": "^5.3.0",
     "tailwindcss": "^4.3.5"
   }
