@@ -20,6 +20,8 @@ Fill `NOTION_TOKEN`, `DATA_SOURCE_ID`, `SECRET` in `.env`.
 
     npx @tailwindcss/cli -i ./public/input.css -o ./public/output.css
     pm2 start index.js --name nnt
+    # or
+    pm2 restart nnt
 
 Nginx config example:
 
