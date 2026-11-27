@@ -33,18 +33,21 @@
       <div x-show="error" role="alert" class="alert alert-error alert-soft">
         <span x-text="error"></span>
       </div>
-      <div x-show="task" role="alert" class="alert alert-success alert-soft">
-        <span
-          >Tâche
-          <span x-text="task.properties.ID.unique_id.number"></span> créée</span
-        >
-        <a
-          class="btn btn-sm btn-outline btn-success"
-          x-bind:href="task.url"
-          target="_blank"
-          >Voir</a
-        >
-      </div>
+      <template x-if="task">
+        <div role="alert" class="alert alert-success alert-soft">
+          <span
+            >Tâche
+            <span x-text="task.properties.ID.unique_id.number"></span>
+            créée</span
+          >
+          <a
+            class="btn btn-sm btn-outline btn-success"
+            x-bind:href="task.url"
+            target="_blank"
+            >Voir</a
+          >
+        </div>
+      </template>
     </form>
   </body>
 
