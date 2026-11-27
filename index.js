@@ -26,8 +26,10 @@ app.use(express.static("public"));
 
 const port = process.env.PORT || 3000;
 
-app.post("/", (req, res) => {
-  res.redirect("/?message=ok");
+app.post("/api/task", (req, res) => {
+  const secret = req.header("x-secret");
+  const text = req.header("x-text");
+  res.send({ message: "ok", secret, text });
 });
 
 app.listen(port, () => {

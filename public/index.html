@@ -10,26 +10,42 @@
     ></script>
     <title>New Notion Task</title>
   </head>
-  <body x-data="task">
-    <form method="post" class="flex flex-col gap-2 p-2">
+  <body>
+    <form
+      x-data="form"
+      class="flex flex-col gap-2 p-2"
+      x-on:submit.prevent="submit"
+    >
       <input
-        x-show="!secret"
+        x-show="requiresSecret"
         class="input w-full"
-        name="secret"
         placeholder="secret"
+        x-model="secret"
+        required
       />
-      <input class="input w-full" name="text" required />
+      <input class="input w-full" x-model="text" required />
       <button class="btn btn-primary">Créer</button>
     </form>
   </body>
 
   <script>
     document.addEventListener("alpine:init", () => {
-      Alpine.data("task", () => ({
+      Alpine.data("form", () => ({
+        text: "",
         secret: localStorage.secret,
+        requiresSecret: !localStorage.secret,
 
-        init() {
-          console.log("alpine init", this.secret);
+        async submit() {
+          const response = await fetch("/api/task", {
+            method: "post",
+            headers: {
+              "x-secret": this.secret,
+              "x-text": this.text,
+            },
+          });
+
+          const json = await response.json();
+          console.log(json);
         },
       }));
     });
