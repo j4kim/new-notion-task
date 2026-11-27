@@ -41,6 +41,13 @@
         x-bind:disabled="sending"
         autofocus
       />
+      <textarea
+        name="task_body"
+        class="textarea w-full"
+        x-model="task_body"
+        placeholder="Contenu"
+        x-bind:disabled="sending"
+      ></textarea>
       <button class="btn btn-primary" x-bind:disabled="sending">Créer</button>
       <div x-show="error" role="alert" class="alert alert-error alert-soft">
         <span x-text="error"></span>
@@ -66,8 +73,9 @@
   <script>
     document.addEventListener("alpine:init", () => {
       Alpine.data("form", () => ({
-        task_name: "",
         secret: localStorage.secret,
+        task_name: "",
+        task_body: "",
 
         requiresSecret: !localStorage.secret,
 
@@ -86,9 +94,13 @@
             response = await fetch("/api/task", {
               method: "post",
               headers: {
+                "content-type": "application/json",
                 "x-secret": this.secret,
-                "x-task_name": this.task_name,
               },
+              body: JSON.stringify({
+                task_name: this.task_name,
+                task_body: this.task_body,
+              }),
             });
           } catch (e) {
             this.error = e.message;
@@ -119,7 +131,9 @@
 
           this.requiresSecret = false;
           localStorage.secret = this.secret;
+
           this.task_name = "";
+          this.task_body = "";
 
           this.task = json.task;
 
