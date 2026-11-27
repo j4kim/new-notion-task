@@ -1,3 +1,4 @@
 node_modules
 .env
 *.local.*
+public/output.css

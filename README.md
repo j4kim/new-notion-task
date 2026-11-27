@@ -14,3 +14,4 @@ Fill `NOTION_TOKEN` and `DATA_SOURCE_ID` in `.env`.
 ## Dev
 
     node --watch index.js
+    npx @tailwindcss/cli -i ./public/input.css -o ./public/output.css --watch
