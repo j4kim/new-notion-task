@@ -1,3 +1,10 @@
 # New Notion Task
 
 Simple PWA to create tasks in a Notion database
+
+## Setup
+
+    npm install
+    cp .env.example .env
+
+Paste notion api token in .env
