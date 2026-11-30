@@ -42,6 +42,10 @@ app.post("/api/task", async (req, res) => {
   res.json({ task });
 });
 
+app.get("/api/data-sources", (req, res) => {
+  res.json(config.dataSources.map((ds) => ds.label));
+});
+
 const port = config.port || 3000;
 
 app.listen(port, () => {

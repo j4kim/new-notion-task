@@ -5,12 +5,12 @@ export default {
   dataSources: [
     {
       id: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-      label: "Task",
+      label: "Tâche",
       nameKey: "Task name",
     },
     {
       id: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-      label: "Idea",
+      label: "Idée",
       nameKey: "Name",
     },
   ],

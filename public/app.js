@@ -11,6 +11,14 @@ document.addEventListener("alpine:init", () => {
     error: null,
     task: null,
 
+    dataSources: [],
+    ds_index: 0,
+
+    async init() {
+      response = await fetch("/api/data-sources");
+      this.dataSources = await response.json();
+    },
+
     async submit() {
       this.task = this.error = null;
       this.sending = true;
@@ -27,7 +35,7 @@ document.addEventListener("alpine:init", () => {
           body: JSON.stringify({
             task_name: this.task_name,
             task_body: this.task_body,
-            ds_index: 1,
+            ds_index: this.ds_index,
           }),
         });
       } catch (e) {
