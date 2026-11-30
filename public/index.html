@@ -31,6 +31,7 @@
         x-model="secret"
         name="secret"
         required
+        autocomplete="off"
       />
       <input
         class="input w-full"
@@ -40,6 +41,7 @@
         required
         x-bind:disabled="sending"
         autofocus
+        autocomplete="off"
       />
       <textarea
         name="task_body"
@@ -47,6 +49,7 @@
         x-model="task_body"
         placeholder="Contenu"
         x-bind:disabled="sending"
+        autocomplete="off"
       ></textarea>
       <div x-show="dataSources.length > 1" class="flex gap-4 items-center">
         <template x-for="(label, index) in dataSources">
