@@ -48,6 +48,19 @@
         placeholder="Contenu"
         x-bind:disabled="sending"
       ></textarea>
+      <div x-show="dataSources.length > 1" class="flex gap-4 items-center">
+        <template x-for="(label, index) in dataSources">
+          <label class="flex gap-2 items-center">
+            <input
+              class="radio radio-primary"
+              type="radio"
+              x-bind:value="index"
+              x-model="ds_index"
+            />
+            <span x-text="label"></span>
+          </label>
+        </template>
+      </div>
       <button class="btn btn-primary" x-bind:disabled="sending">Créer</button>
       <div class="min-h-24">
         <div x-show="error" role="alert" class="alert alert-error alert-soft">
